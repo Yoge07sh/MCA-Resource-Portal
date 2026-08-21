@@ -42,7 +42,7 @@ function Home() {
                 </Col>
 
                 <Col md={6}>
-                    <Card className="h-100 shadow-sm">
+                    <Card className="h-100 ">
                         <Card.Body>
                             <Card.Title>📄 Resources</Card.Title>
 
