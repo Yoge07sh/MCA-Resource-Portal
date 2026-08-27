@@ -61,7 +61,7 @@ function MainNavbar() {
                             `navbar-login ${isActive ? "active" : ""}`
                         }
                     >
-                        Login
+                        AdminLogin
                     </NavLink>
 
                 </nav>

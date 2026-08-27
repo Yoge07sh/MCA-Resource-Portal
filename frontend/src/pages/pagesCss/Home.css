@@ -1,6 +1,6 @@
 /* =========================================
    HOME PAGE
-   ========================================= */
+========================================= */
 
 .home-page {
     min-height: 100vh;
@@ -16,7 +16,7 @@
 
 /* =========================================
    HERO SECTION
-   ========================================= */
+========================================= */
 
 .hero-section {
     position: relative;
@@ -43,6 +43,9 @@
             #172554 55%,
             #312e81 100%);
 }
+
+
+/* Decorative circles */
 
 .hero-section::before {
     content: "";
@@ -76,6 +79,7 @@
     border-radius: 50%;
 }
 
+
 .hero-content {
     position: relative;
     z-index: 2;
@@ -88,12 +92,16 @@
     text-align: center;
 }
 
+
+/* =========================================
+   HERO BADGE
+========================================= */
+
 .hero-badge {
     display: inline-flex;
     align-items: center;
 
     padding: 8px 16px;
-
     margin-bottom: 22px;
 
     color: #bfdbfe;
@@ -109,6 +117,11 @@
 
     backdrop-filter: blur(8px);
 }
+
+
+/* =========================================
+   HERO HEADING
+========================================= */
 
 .hero-content h1 {
     margin: 0;
@@ -127,7 +140,8 @@
 
     margin-top: 5px;
 
-    background: linear-gradient(90deg,
+    background:
+        linear-gradient(90deg,
             #60a5fa,
             #a78bfa);
 
@@ -152,14 +166,17 @@
 
 /* =========================================
    HERO BUTTONS
-   ========================================= */
+========================================= */
 
 .hero-buttons {
     display: flex;
+
     justify-content: center;
     align-items: center;
 
-    gap: 14px;
+    flex-wrap: wrap;
+
+    gap: 12px;
 
     margin-bottom: 32px;
 }
@@ -167,27 +184,34 @@
 .primary-btn,
 .secondary-btn {
     display: inline-flex;
+
     align-items: center;
     justify-content: center;
 
-    padding: 13px 22px;
+    padding: 13px 20px;
 
     border-radius: 9px;
 
-    font-size: 15px;
+    font-size: 14px;
+
     font-weight: 600;
 
     transition: all 0.25s ease;
 }
 
+
+/* Primary button */
+
 .primary-btn {
     color: white;
 
-    background: linear-gradient(135deg,
+    background:
+        linear-gradient(135deg,
             #2563eb,
             #4f46e5);
 
-    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+    box-shadow:
+        0 8px 25px rgba(37, 99, 235, 0.3);
 }
 
 .primary-btn:hover {
@@ -195,8 +219,12 @@
 
     transform: translateY(-3px);
 
-    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.45);
+    box-shadow:
+        0 12px 30px rgba(37, 99, 235, 0.45);
 }
+
+
+/* Secondary button */
 
 .secondary-btn {
     color: white;
@@ -204,6 +232,8 @@
     background: rgba(255, 255, 255, 0.07);
 
     border: 1px solid rgba(255, 255, 255, 0.18);
+
+    backdrop-filter: blur(8px);
 }
 
 .secondary-btn:hover {
@@ -216,90 +246,95 @@
 
 
 /* =========================================
-   HERO SEARCH
-   ========================================= */
+   SYLLABUS BUTTON
+========================================= */
 
-.hero-search {
-    display: flex;
-    align-items: center;
+.syllabus-btn {
+    gap: 9px;
 
-    width: 100%;
-    max-width: 650px;
+    min-width: 145px;
 
-    margin: 0 auto;
-
-    padding: 6px;
-
-    background: white;
-
-    border-radius: 12px;
-
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    padding: 9px 15px;
 }
 
-.hero-search>span {
-    padding-left: 14px;
+
+/* PDF icon box */
+
+.syllabus-icon {
+    width: 35px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: rgba(255, 255, 255, 0.1);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 7px;
 
     font-size: 19px;
+
+    transition: 0.25s ease;
 }
 
-.hero-search input {
-    flex: 1;
 
-    width: 100%;
+/* Text inside syllabus button */
 
-    padding: 12px;
+.syllabus-text {
+    display: flex;
 
-    border: none;
-    outline: none;
+    flex-direction: column;
 
-    color: #334155;
+    align-items: flex-start;
 
-    background: transparent;
-
-    font-size: 14px;
+    line-height: 1.2;
 }
 
-.hero-search input::placeholder {
-    color: #94a3b8;
+.syllabus-text small {
+    margin-bottom: 3px;
+
+    color: #93c5fd;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
 }
 
-.hero-search button {
-    padding: 11px 20px;
 
-    border: none;
+/* Syllabus hover */
 
-    border-radius: 8px;
+.syllabus-btn:hover .syllabus-icon {
+    background: rgba(96, 165, 250, 0.18);
 
-    color: white;
-
-    background: #2563eb;
-
-    font-size: 14px;
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition: 0.2s ease;
-}
-
-.hero-search button:hover {
-    background: #1d4ed8;
+    border-color: rgba(147, 197, 253, 0.4);
 }
 
 
 /* =========================================
    COMMON SECTION
-   ========================================= */
+========================================= */
 
 .section-container {
     width: 100%;
+
     max-width: 1180px;
 
     margin: 0 auto;
 
     padding: 80px 20px;
 }
+
+
+/* =========================================
+   SECTION HEADING
+========================================= */
 
 .section-heading {
     margin-bottom: 45px;
@@ -315,6 +350,7 @@
     color: #4f46e5;
 
     font-size: 12px;
+
     font-weight: 800;
 
     letter-spacing: 1.5px;
@@ -326,6 +362,7 @@
     color: #0f172a;
 
     font-size: 32px;
+
     font-weight: 750;
 }
 
@@ -342,7 +379,7 @@
 
 /* =========================================
    QUICK ACCESS
-   ========================================= */
+========================================= */
 
 .quick-grid {
     display: grid;
@@ -363,7 +400,8 @@
 
     border-radius: 15px;
 
-    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+    box-shadow:
+        0 5px 20px rgba(15, 23, 42, 0.04);
 
     transition:
         transform 0.25s ease,
@@ -376,14 +414,19 @@
 
     border-color: #bfdbfe;
 
-    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.1);
+    box-shadow:
+        0 15px 35px rgba(15, 23, 42, 0.1);
 }
+
+
+/* Card icons */
 
 .card-icon {
     width: 52px;
     height: 52px;
 
     display: flex;
+
     align-items: center;
     justify-content: center;
 
@@ -410,6 +453,7 @@
     background: #ffedd5;
 }
 
+
 .quick-card h3 {
     margin: 0 0 9px;
 
@@ -434,18 +478,20 @@
     color: #2563eb;
 
     font-size: 14px;
+
     font-weight: 700;
 }
 
 
 /* =========================================
    SEMESTER SECTION
-   ========================================= */
+========================================= */
 
 .semester-section {
     background: #f1f5f9;
 
     border-top: 1px solid #e2e8f0;
+
     border-bottom: 1px solid #e2e8f0;
 }
 
@@ -508,7 +554,8 @@
             #172554,
             #312e81);
 
-    box-shadow: 0 15px 30px rgba(15, 23, 42, 0.2);
+    box-shadow:
+        0 15px 30px rgba(15, 23, 42, 0.2);
 }
 
 .semester-card>div {
@@ -517,6 +564,7 @@
     color: #60a5fa;
 
     font-size: 30px;
+
     font-weight: 800;
 }
 
@@ -544,13 +592,14 @@
     color: #93c5fd;
 
     font-size: 13px;
+
     font-weight: 700;
 }
 
 
 /* =========================================
    WHY SECTION
-   ========================================= */
+========================================= */
 
 .why-section {
     color: white;
@@ -583,6 +632,7 @@
 
 .feature-item {
     display: flex;
+
     align-items: flex-start;
 
     gap: 18px;
@@ -613,6 +663,7 @@
     flex-shrink: 0;
 
     display: flex;
+
     align-items: center;
     justify-content: center;
 
@@ -644,7 +695,7 @@
 
 /* =========================================
    CTA
-   ========================================= */
+========================================= */
 
 .cta-section {
     padding: 85px 20px;
@@ -679,9 +730,9 @@
 }
 
 .cta-content p {
-    margin: 0 auto 28px;
-
     max-width: 580px;
+
+    margin: 0 auto 28px;
 
     color: #dbeafe;
 
@@ -692,6 +743,7 @@
 
 .cta-btn {
     display: inline-flex;
+
     align-items: center;
 
     padding: 13px 23px;
@@ -703,6 +755,7 @@
     border-radius: 9px;
 
     font-size: 14px;
+
     font-weight: 700;
 
     transition: 0.25s ease;
@@ -713,13 +766,14 @@
 
     transform: translateY(-3px);
 
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.2);
 }
 
 
 /* =========================================
    FOOTER
-   ========================================= */
+========================================= */
 
 .home-footer {
     color: white;
@@ -729,6 +783,7 @@
 
 .footer-container {
     width: 100%;
+
     max-width: 1180px;
 
     margin: auto;
@@ -795,7 +850,8 @@
 
     text-align: center;
 
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top:
+        1px solid rgba(255, 255, 255, 0.08);
 }
 
 .footer-bottom p {
@@ -809,7 +865,7 @@
 
 /* =========================================
    TABLET
-   ========================================= */
+========================================= */
 
 @media (max-width: 1100px) {
 
@@ -825,7 +881,7 @@
 
 /* =========================================
    MOBILE
-   ========================================= */
+========================================= */
 
 @media (max-width: 768px) {
 
@@ -849,33 +905,27 @@
         flex-direction: column;
 
         width: 100%;
-        max-width: 300px;
+
+        max-width: 320px;
 
         margin-left: auto;
         margin-right: auto;
     }
 
     .primary-btn,
-    .secondary-btn {
+    .secondary-btn,
+    .syllabus-btn {
         width: 100%;
+
+        box-sizing: border-box;
     }
 
-    .hero-search {
-        max-width: 100%;
+    .syllabus-btn {
+        min-height: 55px;
     }
 
     .section-container {
         padding: 60px 18px;
-    }
-
-    .heading-row {
-        flex-direction: column;
-
-        align-items: flex-start;
-
-        gap: 20px;
-
-        text-align: left;
     }
 
     .features-grid {
@@ -892,7 +942,7 @@
 
 /* =========================================
    SMALL MOBILE
-   ========================================= */
+========================================= */
 
 @media (max-width: 576px) {
 
@@ -901,22 +951,6 @@
     }
 
     .hero-badge {
-        font-size: 12px;
-    }
-
-    .hero-search {
-        padding: 5px;
-    }
-
-    .hero-search input {
-        padding: 10px 5px;
-
-        font-size: 13px;
-    }
-
-    .hero-search button {
-        padding: 10px 13px;
-
         font-size: 12px;
     }
 

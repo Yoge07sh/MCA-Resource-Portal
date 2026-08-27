@@ -1,8 +1,10 @@
-import {useState} from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from "react-router-dom";
-import "./pagesCss/Login.css";
+import axios from 'axios';
+import "../pagesCss/Login.css";
 
 function Login() {
+
     const navigate = useNavigate();
 
     const [showPassword, setShowPassword] = useState(false);
@@ -10,24 +12,24 @@ function Login() {
     const [formData, setFormData] = useState({
         email: "",
         password: "",
-        remember: false
     });
 
     const [error, setError] = useState("");
 
     const handleChange = (e) => {
-        const { name, value, type, checked } = e.target;
+
+        const { name, value } = e.target;
 
         setFormData({
             ...formData,
-            [name]: type === "checkbox" ? checked : value
+            [name]: value
         });
 
         setError("");
     };
 
-
     const handleSubmit = (e) => {
+
         e.preventDefault();
 
         if (!formData.email || !formData.password) {
@@ -35,28 +37,27 @@ function Login() {
             return;
         }
 
-        /*
-         * Backend authentication can be added here later.
-         *
-         * Example:
-         *
-         * const response = await fetch("/api/login", {
-         *     method: "POST",
-         *     headers: {
-         *         "Content-Type": "application/json"
-         *     },
-         *     body: JSON.stringify(formData)
-         * });
-         */
+        axios({
+            url: "http://localhost:3000/api/auth/login",
+            method: "post",
+            data: formData,
+            withCredentials: true
+        })
+            .then(() => {
+                navigate("/admin");
+            })
+            .catch((err) => {
+                setError(
+                    err.response?.data?.message ||
+                    "Login failed. Please try again."
+                );
+            });
 
         console.log("Login Data:", formData);
-
-        // Temporary navigation
-        navigate("/");
     };
 
-
     return (
+
         <div className="login-page">
 
             {/* =====================================
@@ -81,15 +82,16 @@ function Login() {
                         previous year papers.
                     </p>
 
-
                     {/* Features */}
 
                     <div className="login-features">
 
                         <div className="login-feature">
+
                             <span>📚</span>
 
                             <div>
+
                                 <strong>
                                     Study Resources
                                 </strong>
@@ -97,14 +99,17 @@ function Login() {
                                 <small>
                                     Access your MCA study material
                                 </small>
+
                             </div>
+
                         </div>
 
-
                         <div className="login-feature">
+
                             <span>📝</span>
 
                             <div>
+
                                 <strong>
                                     Previous Papers
                                 </strong>
@@ -112,14 +117,17 @@ function Login() {
                                 <small>
                                     Prepare with previous year papers
                                 </small>
+
                             </div>
+
                         </div>
 
-
                         <div className="login-feature">
+
                             <span>💻</span>
 
                             <div>
+
                                 <strong>
                                     Practical Resources
                                 </strong>
@@ -127,7 +135,9 @@ function Login() {
                                 <small>
                                     Get programs and practical material
                                 </small>
+
                             </div>
+
                         </div>
 
                     </div>
@@ -167,9 +177,11 @@ function Login() {
                     {/* Error */}
 
                     {error && (
+
                         <div className="login-error">
                             ⚠️ {error}
                         </div>
+
                     )}
 
 
@@ -186,10 +198,6 @@ function Login() {
                             </label>
 
                             <div className="input-wrapper">
-
-                                <span className="input-icon">
-                                    ✉️
-                                </span>
 
                                 <input
                                     type="email"
@@ -228,9 +236,7 @@ function Login() {
 
                             <div className="input-wrapper">
 
-                                <span className="input-icon">
-                                    🔒
-                                </span>
+
 
                                 <input
                                     type={
@@ -264,28 +270,6 @@ function Login() {
                                 </button>
 
                             </div>
-
-                        </div>
-
-
-                        {/* Remember me */}
-
-                        <div className="remember-row">
-
-                            <label className="remember-label">
-
-                                <input
-                                    type="checkbox"
-                                    name="remember"
-                                    checked={formData.remember}
-                                    onChange={handleChange}
-                                />
-
-                                <span>
-                                    Remember me
-                                </span>
-
-                            </label>
 
                         </div>
 

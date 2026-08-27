@@ -5,7 +5,7 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const registerAdmin = async (req, res) => {
     try {
-        const { userName, email, password } = req.body;
+        const { userName, email, password, verificationCode } = req.body;
         const normalizeEmail = email.toLowerCase().trim();
         const existingAdmin = await Admin.findOne({ email: normalizeEmail });
         if (existingAdmin) {
@@ -13,12 +13,18 @@ const registerAdmin = async (req, res) => {
                 message: 'email is already registered'
             });
         }
-        const hashedPassword = await bcrypt.hash(password, 10);
-        const admin = await Admin.create({ userName, email: normalizeEmail, password: hashedPassword });
-        res.status(201).json({
-            message: 'admin created successfully',
+        if (verificationCode === process.env.ADMIN_VERIFICATION_CODE) {
+            const hashedPassword = await bcrypt.hash(password, 10);
+            const admin = await Admin.create({ userName, email: normalizeEmail, password: hashedPassword });
+            res.status(201).json({
+                message: 'admin created successfully',
 
-        });
+            });
+        } else {
+            res.status(401).json({
+                message: "you are not authorised"
+            })
+        }
     } catch (err) {
         console.error(err);
 
@@ -31,6 +37,7 @@ const registerAdmin = async (req, res) => {
 
 const loginAdmin = async (req, res) => {
     try {
+        console.log(req.body)
         const { email, password } = req.body;
         const normalizeEmail = email.toLowerCase().trim();
         const admin = await Admin.findOne({ email: normalizeEmail });

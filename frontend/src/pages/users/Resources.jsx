@@ -1,6 +1,6 @@
 import { Link, useSearchParams } from "react-router-dom";
 import {useState} from 'react'
-import "./pagesCss/Resources.css";
+import "../pagesCss/Resources.css";
 
 function Resources() {
 
@@ -148,28 +148,27 @@ function Resources() {
 
         const semesterMatch =
             selectedSemester === "All" ||
-            resource.semester === Number(selectedSemester);
+            resource.subject?.semester === Number(selectedSemester);
 
         const subjectMatch =
             selectedSubject === "All" ||
-            resource.subject === selectedSubject;
+            resource.subject?.name === selectedSubject;
 
         const searchMatch =
             resource.title
-                .toLowerCase()
+                ?.toLowerCase()
                 .includes(searchTerm.toLowerCase()) ||
 
-            resource.subject
-                .toLowerCase()
+            resource.subject?.name
+                ?.toLowerCase()
                 .includes(searchTerm.toLowerCase()) ||
 
             resource.type
-                .toLowerCase()
+                ?.toLowerCase()
                 .includes(searchTerm.toLowerCase());
 
         return semesterMatch && subjectMatch && searchMatch;
     });
-
 
     /* =========================================
        SUBJECT LIST

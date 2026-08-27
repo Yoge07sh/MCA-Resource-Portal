@@ -2,24 +2,34 @@ const Resource = require('../models/Resource');
 const Subject = require('../models/Subject');
 const createResource = async (req, res) => {
     try {
-        const { title, description, type, subject, fileUrl } = req.body;
+        const { title, description, type, subject } = req.body;
+
+        const fileUrl = req.file
+            ? req.file.path
+            : null;
+
         const resource = await Resource.create({
-            title, description, type, subject, fileUrl
+            title,
+            description,
+            type,
+            subject,
+            fileUrl
         });
+
         res.status(201).json({
-            message: 'resource created successfully',
+            message: "resource created successfully",
             resource
         });
+
     } catch (err) {
         console.error(err);
 
         res.status(500).json({
-            message: 'failed to create resource',
+            message: "failed to create resource",
             error: err.message
         });
     }
-}
-
+};
 const getResources = async (req, res) => {
     try {
         const { subject, type, semester } = req.query;
